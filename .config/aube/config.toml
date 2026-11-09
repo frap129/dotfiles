@@ -1,6 +1,6 @@
 blockExoticSubdeps = false
 jailBuilds = true
-jailBuildExclusions = ["donsetch", "@beads/bd"]
+jailBuildExclusions = ["donsetch", "@beads/bd", "cpu-features"]
 minimumReleaseAge = 600
 trustPolicy = "off"
 runtimeInstaller = "aube"
