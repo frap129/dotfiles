@@ -2,36 +2,8 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "build",
   "plugins": [
-    "opencode-rules@next",
-    {
-      "package": "opencode-dcp@latest",
-      "options": {
-        "enabled": true,
-        "debug": false,
-        "allowSubAgents": false,
-        "maxContextLimit": "35%",
-        "nudgeFrequency": 5,
-        "iterationNudgeThreshold": 15,
-        "protectedTools": [],
-        "protectedFilePatterns": [],
-        "tui": {
-          "enabled": true
-        },
-        "strategies": {
-          "deduplication": {
-            "enabled": true,
-            "protectedTools": []
-          },
-          "purgeErrors": {
-            "enabled": true,
-            "turns": 4,
-            "protectedTools": []
-          }
-        }
-      }
-    },
+    "opencode-rules@latest",
     "/var/home/joe/.hindsight/coding-agents",
-    "@ex-machina/opencode-anthropic-auth@next"
   ],
   "mcp": {
     "servers": {
@@ -113,13 +85,14 @@
       "system": "{file:prompts/core.md}",
     },
     "explore": {
-      "model": "ollama-cloud/deepseek-v4.1-flash#high",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
     },
     "programmer": {
-      "model": "ollama-cloud/deepseek-v4.1-flash#max",
+      "model": "opencode-go/deepseek-v4.1-flash#max",
     },
     "code-reviewer": {
-      "model": "ollama-cloud/glm-5.3-flash#max",
+      
+      "model": "opencode-go/deepseek-v4.1-flash#max",
     },
     "document-reviewer": {
       "model": "ollama-cloud/glm-5.3-flash#max",

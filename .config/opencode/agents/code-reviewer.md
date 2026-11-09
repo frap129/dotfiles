@@ -1,5 +1,5 @@
 ---
-description: Perform a comprehensive code review
+description: This agent type MUST be used for subagent driven code reviews
 mode: subagent
 permissions:
   - action: question
