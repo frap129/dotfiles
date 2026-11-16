@@ -94,7 +94,6 @@ cargo = { packages = [
 
 npm = { packages = [
   "@beads/bd",
-  "@fission-ai/openspec",
   "conventional-changelog",
   "@microsoft/inshellisense",
   "@opencode/cli",
