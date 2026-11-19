@@ -46,6 +46,9 @@ Verify all of the following:
 Verify all of the following:
 
 - No TODOs, placeholders, incomplete tasks, or hand-wavy steps
+- Each step lets the implementer write exactly one reasonable thing: test steps carry test code with exact spec values; code steps carry the exact signature, file, and pinned values. Missing function bodies are not gaps unless the algorithm is undetermined by signature and tests; flag full bodies that merely transcribe what the signature and tests determine
+- Interfaces and Contract blocks are exact, so implementers write bodies without redesigning signatures or contracts
+- A Review Focus section lists spec-implied inputs or failure modes no task's tests exercise, each pinned by a test in its owning task
 - The plan aligns with the referenced spec and introduces no unjustified scope creep
 - Tasks are atomic, actionable, and clearly bounded
 - File structure is explicit and split by responsibility, not by technical layer alone
@@ -66,7 +69,8 @@ Verify all of the following:
    - contradictory assumptions
    - vague wording without operational meaning
    - missing failure modes or integration points
-   - references like “similar to X” without full content
+   - references like “similar to X” without an Interfaces block or exact content to use
+   - plans that transcribe the program instead of deciding it
    - tasks that are too large or not independently executable
    - units or files with mixed responsibilities
 5. Separate blocking issues from advisory recommendations.

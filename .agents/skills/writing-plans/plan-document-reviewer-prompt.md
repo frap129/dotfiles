@@ -19,7 +19,9 @@ Subagent (document-reviewer):
 
     | Category | What to Look For |
     |----------|------------------|
-    | Completeness | TODOs, placeholders, incomplete tasks, missing steps |
+    | Completeness | TODOs, placeholders, incomplete tasks, missing steps, lines that decide nothing |
+    | Step Content | Each step lets the implementer write exactly one reasonable thing: tests as code with spec values, code steps as exact signature + file + pinned values. A missing function body is not a gap; a body the signature and tests already determine is a transcript to flag |
+    | Review Focus | Section present, naming the spec-implied inputs or failure modes no task's tests exercise, each pinned by a test in its owning task (empty only if none exist) |
     | Spec Alignment | Plan covers spec requirements, no major scope creep |
     | Task Decomposition | Tasks have clear boundaries, steps are actionable |
     | Buildability | Could an engineer follow this plan without getting stuck? |
