@@ -1,0 +1,59 @@
+@-moz-document regexp("moz-extension://[^/]+/sidebar/sidebar\\.html.*") {
+  #root.root {--toolbar-bg: #131313 !important;}
+  #root.root {--frame-bg: #131313 !important;}
+
+  #root {
+    --tabs-height: 36px !important;
+    --tabs-title-padding: 8px !important;
+    --tabs-font-size: 12px !important;
+    --tabs-title-lines: 2 !important;
+    --tabs-indent: 0px !important;
+
+    --tabs-padding: 0px !important;
+    --tabs-title-line-height: calc((var(--tabs-height) - var(--tabs-title-padding)) / var(--tabs-title-lines)) !important;
+    --tabs-title-padding-top: calc(var(--tabs-title-padding) / 2) !important;
+    --tabs-title-padding-bottom: calc(var(--tabs-title-padding) / 2) !important;
+    --tabs-title-lines-max: var(--tabs-title-lines) !important;
+    --tabs-font: var(--tabs-font-size) var(--general-font-family) !important;
+  }
+
+  #root:hover {
+    --tabs-indent: 10px !important;
+  }
+
+  #root .Tab {
+    --tabs-min-height: var(--tabs-height) !important;
+  }
+
+  #root .Tab .body {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #root .Tab[data-pin="false"] .fav {
+    top: 50% !important;
+    margin-top: -8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  #root .Tab .title {
+    display: -webkit-box !important;
+    white-space: pre-wrap !important;
+    -webkit-line-clamp: var(--tabs-title-lines-max) !important;
+    -webkit-box-orient: vertical !important;
+    text-indent: 0 !important;
+    padding-left: calc(var(--tabs-fav-margin) + var(--tabs-title-indent)) !important;
+    padding-right: var(--tabs-title-multiline-right-padding) !important;
+  }
+
+  .Tab[data-pin="false"] .ctx {
+    right: auto !important;
+    left: 0 !important;
+    top: 0 !important;
+    height: 100% !important;
+    opacity: 50% !important;
+    width: 1% !important;
+    border-top-left-radius: 2px !important;
+    border-bottom-left-radius: 2px !important;
+  }
+}
