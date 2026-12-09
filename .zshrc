@@ -130,3 +130,4 @@ source ~/.commonrc
 bindkey '\C-h' backward-kill-word
 setopt rmstarsilent
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
+setopt SHARE_HISTORY
