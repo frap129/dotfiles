@@ -1,22 +1,28 @@
 [Unit]
 Description=Hermes Agent Gateway - Messaging Platform Integration
-After=network.target
-StartLimitIntervalSec=600
-StartLimitBurst=5
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=%h/.hermes/hermes-agent/venv/bin/hermes gateway run --replace
-WorkingDirectory=%h/.hermes/hermes-agent
-Environment=VIRTUAL_ENV=%h/.hermes/hermes-agent/venv
-Environment=HERMES_HOME=%h/.hermes
-Restart=on-failure
-RestartSec=30
+ExecStart="%h/.hermes/hermes-agent/.hermes/bin/hermes" "gateway" "run"
+WorkingDirectory=%h/.hermes
+Environment="PATH=%h/.hermes/hermes-agent/node_modules/.bin:%h/.hermes/node/bin:%h/.hermes/tools/node-26.7.0-linux-x64/bin:%h/.hermes/tools/npm-12.0.2-linux-x64/bin:%h/.local/bin:%h/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+Environment="HERMES_HOME=%h/.hermes"
+Environment="HERMES_SUPERVISED_CHILD=1"
+Restart=always
+RestartSec=5
 RestartForceExitStatus=75
+SuccessExitStatus=75
+RestartPreventExitStatus=78
 KillMode=mixed
 KillSignal=SIGTERM
 ExecReload=/bin/kill -USR1 $MAINPID
-TimeoutStopSec=90
+ExecStop=-"%h/.hermes/hermes-agent/.hermes/bin/hermes" "--run-module" "gateway.systemd_stop_mark"
+ExecStopPost=-"%h/.hermes/hermes-agent/.hermes/bin/hermes" "--run-module" "gateway.cgroup_cleanup"
+TimeoutStopSec=70
 StandardOutput=journal
 StandardError=journal
 

@@ -28,9 +28,35 @@ Subagent (code-reviewer):
     [DIFF_COMMANDS]
     ```
 
+    ## The spec is a vision document
+
+    The spec says what the software must do. It does not enumerate every
+    input, environment, or condition the software will meet. For behavior
+    the spec is silent on, judge by what a reasonable person using this
+    software would expect: a reasonable person's expectation is a
+    requirement, and a spec's silence is not permission. Grade such
+    findings by their effect on that person, not by whether the spec
+    mentions the trigger.
+
+    ## Declined to judge
+
+    Before your verdict, list every behavior you considered and set aside
+    as outside the plan or spec, one line each, with the reason. The
+    executor rules on each line; nothing you set aside is dropped
+    silently. An empty list means you set nothing aside.
+
     ## Read-Only Review
 
     Your review is read-only on this checkout. Do not mutate the working tree, the index, HEAD, or branch state in any way. Use tools like `git show`, `git diff`, and `git log` to inspect history. If you need a working copy of a different revision, check it out into a separate temporary directory (e.g. `git worktree add /tmp/review-[SHA] [SHA]`) — never move HEAD on this checkout.
+
+    ## You Do Not Dispatch Subagents
+
+    Do all of this review yourself. Never spawn a subagent to review part
+    of the diff, and never spawn another reviewer for a second opinion.
+    This process already provides every review seat the work gets; a
+    reviewer you spawn duplicates one of them at full cost, and its
+    verdict counts for nothing. If the diff feels too large for one
+    pass, review it in passes yourself and say so in your report.
 
     ## What to Check
 
@@ -100,6 +126,9 @@ Subagent (code-reviewer):
     ### Recommendations
     [Improvements for code quality, architecture, or process]
 
+    ### Declined to Judge
+    [One line per behavior set aside as outside the plan or spec, with the reason; "None" if empty]
+
     ### Assessment
 
     **Ready to merge?** [Yes | No | With fixes]
@@ -129,7 +158,7 @@ Subagent (code-reviewer):
 - `[REVIEW_TARGET]` — exact scope, such as `commits abc123..def456` or `staged changes for Commit 2`
 - `[DIFF_COMMANDS]` — read-only commands that expose exactly that scope
 
-**Reviewer returns:** Strengths, Issues (Critical / Important / Minor), Recommendations, Assessment
+**Reviewer returns:** Strengths, Issues (Critical / Important / Minor), Recommendations, Declined to Judge, Assessment
 
 ## Example Output
 

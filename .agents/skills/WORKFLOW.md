@@ -14,6 +14,8 @@ design -> plan -> execute -> review -> verify
 
 The local version is selectively synchronized with upstream rather than installed as a complete pack. Upstream text is preserved where practical, with changes for local skill names, OpenCode agents, `.opencode/plans/`, and intentionally different workflow policy.
 
+Last upstream sync: `obra/superpowers` `22f0b46` (v7.0.2, 2026-11-03), from previous baseline `44c9b2d`.
+
 ## Workflow Lanes
 
 ### Routine direct work
@@ -36,7 +38,7 @@ spec-development -> writing-plans -> execution choice
 
 #### 1. `spec-development`
 
-The local name for upstream `brainstorming`. It explores context, asks one question at a time, compares approaches, applies YAGNI, presents the design for approval, and writes the spec under `.opencode/plans/`.
+The local name for upstream `brainstorming`. It looks before asking, asks why first, asks one question at a time, states defaults as correctable proposals, compares approaches, applies YAGNI, sizes the work (short or full spec), presents the design for approval, and writes the spec under `.opencode/plans/` covering intent, goals/non-goals/anti-goals, constraints, approaches, decisions, and what is left to the builder.
 
 It invokes `codebase-design` for system-level module interfaces and seams.
 
@@ -48,21 +50,27 @@ Converts the approved spec into an implementation-ready plan with:
 
 - global constraints copied exactly from the spec;
 - independently testable task boundaries;
-- exact files, interfaces, code, commands, and expected results;
+- exact files, signatures, interfaces, tests, spec values, commands, and
+  expected results; code steps give signatures and pinned values, and
+  implementers write bodies unless an algorithm is undetermined;
+- a `**Spec:**` header and a Review Focus section naming untested,
+  spec-implied failure modes, each pinned by a test in its owning task;
 - exact module logic, interfaces, seams, and behavioral contracts designed with
   `codebase-design` within the approved spec constraints;
 - mandatory version detection and official-documentation grounding for
   external APIs, adapted from Addy Osmani's
   [`source-driven-development`](https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development);
-- no placeholders or undefined cross-task contracts;
-- self-review followed by one independent whole-plan review;
+- no placeholders, transcribed bodies, or undefined cross-task contracts;
+- self-review (including Review Focus and plan-to-spec proportion checks)
+  followed by one independent whole-plan review;
 - plan-defined atomic commit boundaries placed after each group's final task,
   with included tasks, verification, staging paths, and an imperative subject.
 
-After approval, it offers two execution paths and recommends one based on plan size and coupling.
+After approval, it asks the user to review the plan and offers two execution paths, recommending one with a one-sentence reason (coupling, task count, cost of a mistake). If the user already chose a method, it asks only for plan review.
 
-Planning owns detailed implementation design. Programmers execute the completed
-plan without redesigning its interfaces or contracts.
+Planning owns detailed implementation design. Programmers write function
+bodies but execute the completed plan without redesigning its interfaces or
+contracts.
 
 For explicit performance requirements or measured regressions, planning invokes
 `performance-optimization` and embeds its benchmark and acceptance instructions
@@ -71,7 +79,7 @@ the performance experiment.
 
 #### 3a. `executing-plans`
 
-For small, tightly coupled plans that fit comfortably in one modern model's context window. One agent critically reviews the plan, executes its tasks in order, tracks progress, stops on ambiguity, and performs fresh final verification.
+For small, tightly coupled plans that fit comfortably in one modern model's context window. One agent critically reviews the plan, executes its tasks in order under a per-task completion contract, tracks progress, stops on ambiguity or plan deviations, and commits plan-defined groups. After the last group, a fresh `code-reviewer` on the most capable model reviews the whole range with the plan, spec, and Review Focus. Findings are re-graded by user effect; Critical/Important fixes are made once, each with a failing-first test and a green suite, in one extra review-fixes commit without re-review; minors and declined-to-judge rulings are reported. Fresh final verification follows.
 
 #### 3b. `subagent-driven-development`
 
@@ -86,7 +94,7 @@ atomic boundary -> verify complete staged group -> controller commit
 
 Programmers never commit. The controller owns SDD commits; the current agent owns direct-execution commits. Each task passes spec and code-quality review before staging. A commit is created only after every included task is approved and the complete staged group passes fresh verification. Review fixes remain inside the same atomic commit.
 
-The programmer owning affected code handles review fixes. A `NEEDS_CONTEXT` report pauses review; the controller resolves it from authoritative context or asks the user, then resumes that programmer with only the answer and relevant context. A final whole-implementation review follows all tasks.
+The programmer owning affected code handles review fixes. A `NEEDS_CONTEXT` report pauses review; the controller resolves it from authoritative context or asks the user, then resumes that programmer with only the answer and relevant context. A final whole-implementation review follows all tasks, receiving the plan's Review Focus; the controller rules on every declined-to-judge item.
 
 ## Inner Engineering Skills
 
@@ -122,8 +130,9 @@ Matt Pocock's [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/
 | Spec review | Independent document reviewer, maximum three attempts, then user escalation | Current upstream uses its own evolving review/self-review flow |
 | Visual design | Visual Companion omitted | Browser-based Visual Companion is available upstream |
 | Plan review | One calibrated whole-plan review | Kept close to current upstream, with local agent/path substitutions |
-| Execution choice | Direct execution is recommended for small/tightly coupled plans; SDD for larger/independent plans | Offers SDD and executing-plans, generally preferring subagents when available |
-| Direct execution | Same-session, no mandatory worktree or branch-finishing skill | Requires worktree setup and `finishing-a-development-branch` |
+| Plan content | Lean steps (signatures, tests, values) plus exact Interfaces/Contract blocks, atomic commit groups, source grounding | Lean steps; no contract blocks or atomic groups |
+| Execution choice | Direct execution recommended for small/tightly coupled plans, SDD for larger/independent plans, with a one-sentence reason | Offers Subagent-driven and Native with a one-sentence reason |
+| Direct execution | Same-session, stop-and-ask on deviations, atomic group commits with group review, then a fresh final review; no worktree, ledger, scripts, or branch-finishing skill | Native execution with ledger rulings, `task-start`/`task-done` scripts, worktrees, and `finishing-a-development-branch` |
 | SDD state | Compact inline handoffs and reports | Uses workspace scripts, briefs, reports, ledgers, and review packages |
 | SDD review | Separate task-scoped spec and code-quality reviews | Current upstream combines both phases sequentially in one task reviewer |
 | Commit ownership | Plans define atomic groups; execution controller verifies, stages, reviews, and commits | Upstream implementers commit individual tasks |
@@ -143,6 +152,14 @@ The local skills retain upstream improvements that add capability without import
 - read-only, precisely scoped code-review dispatch;
 - lean SDD statuses, context-efficient dispatch, and same-programmer continuation;
 - plan-defined atomic commits containing individually reviewed tasks;
+- v6.3-v7.0.2 imports: lean plan steps, `**Spec:**` header, Review Focus,
+  step-scan and proportion self-review checks, reasoned execution
+  recommendation; reviewer "spec is a vision document" and "Declined to judge"
+  rules; no-subagent rules for programmers and reviewers; unreadable-evidence
+  and file-by-file batched checks for spec review; executing-plans completion
+  contract, fresh final review with one TDD fix pass, and rationalizations;
+  full-suite TDD verification; portable debugging env checks; spec-development
+  look-before-asking, why-first, stated defaults, work sizing, and anti-goals;
 - deterministic delegated-programmer activation of matching inner skills;
 - bug-detecting feedback-loop, reproduction-minimization, diagnostic-cleanup,
   and falsifiable-hypothesis techniques from Matt Pocock's
