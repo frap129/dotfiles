@@ -144,6 +144,18 @@ verification.
 Programmers never commit. Never commit before a boundary, split one task across
 commits, include unrelated changes, or leave review fixes for a later commit.
 
+## Final Review
+
+After all tasks, dispatch the `code-reviewer` subagent with
+`requesting-code-review/code-reviewer.md` over the complete implementation
+range, giving it the plan and spec paths and the plan's Review Focus section
+verbatim if it has one (the input classes and failure modes the plan's tests
+do not exercise — the reviewer checks each deliberately).
+
+Rule on every line of the reviewer's "Declined to Judge" list: either treat it
+as a finding, or tell the human why it stands and what it costs if wrong.
+Nothing the reviewer set aside is dropped silently.
+
 ## Prompt Templates
 
 - `./programmer-prompt.md` - Dispatch programmer subagent

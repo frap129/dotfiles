@@ -58,6 +58,7 @@ Dispatch a `code-reviewer` subagent, filling the template at [code-reviewer.md](
 - Fix Critical issues immediately
 - Fix Important issues before proceeding
 - Note Minor issues for later
+- Rule on every "Declined to Judge" line: fix it as a finding or tell the user why it stands
 - Push back if reviewer is wrong (with reasoning)
 
 ## Example

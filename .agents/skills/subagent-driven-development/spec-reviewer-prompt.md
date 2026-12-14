@@ -34,6 +34,27 @@ Task tool (general):
     - Check for missing pieces they claimed to implement
     - Look for extra features they didn't mention
 
+    ## You Do Not Dispatch Subagents
+
+    Do all of this review yourself. Never spawn a subagent to review part
+    of the diff, and never spawn another reviewer for a second opinion.
+    This process already provides every review seat the work gets; a
+    reviewer you spawn duplicates one of them at full cost, and its
+    verdict counts for nothing. If the diff feels too large for one
+    pass, review it in passes yourself and say so in your report.
+
+    Evidence you cannot see is not evidence that doesn't exist. If the
+    report or its test evidence looks truncated, or you cannot locate the
+    results it claims, re-read the file at its stated path — and if it is
+    genuinely missing or garbled, report that as a gap for the controller.
+    Re-running the suite to regenerate what you failed to read is not
+    verification; illegibility of the evidence is not invalidation of it.
+
+    If the task lists several files each with its own change, check the
+    diff against that list file by file: every listed file must have its
+    corresponding hunk. A listed file the diff never touches is a Missing
+    finding, no matter how clean the rest of the change looks.
+
     ## Your Job
 
     Read the implementation code and verify:
