@@ -1,470 +1,321 @@
 model:
-  default: kimi-k2.6
-  provider: opencode-go
-  base_url: https://opencode.ai/zen/go/v1
-  api_mode: chat_completions
-providers:
-  neuralwatt:
-    name: NeuralWatt
-    base_url: https://api.neuralwatt.com/v1
-    key_env: NEURALWATT_API_KEY
-    api_mode: chat_completions
-fallback_providers: []
-credential_pool_strategies: {}
-toolsets:
-- hermes-cli
+  default: opencode-go/deepseek-v4.1-flash
+  provider: custom:opencode-console
+  api_mode: codex_responses
 agent:
-  max_turns: 90
-  gateway_timeout: 1800
-  restart_drain_timeout: 60
-  api_max_retries: 3
-  service_tier: ''
-  tool_use_enforcement: auto
-  gateway_timeout_warning: 900
-  gateway_notify_interval: 600
-  gateway_auto_continue_freshness: 3600
-  image_input_mode: auto
-  disabled_toolsets: []
-  workspace: /home/joe/workspace
-terminal:
-  backend: local
-  modal_mode: auto
-  cwd: /home/joe
-  timeout: 180
-  env_passthrough: []
-  shell_init_files: []
-  auto_source_bashrc: true
-  docker_image: nikolaik/python-nodejs:python3.11-nodejs20
-  docker_forward_env: []
-  docker_env: {}
-  singularity_image: docker://nikolaik/python-nodejs:python3.11-nodejs20
-  modal_image: nikolaik/python-nodejs:python3.11-nodejs20
-  daytona_image: nikolaik/python-nodejs:python3.11-nodejs20
-  vercel_runtime: node24
-  container_cpu: 1
-  container_memory: 5120
-  container_disk: 51200
-  container_persistent: true
-  docker_volumes: []
-  docker_mount_cwd_to_workspace: false
-  docker_run_as_host_user: false
-  persistent_shell: true
+  clarify_timeout: 0
+  reasoning_effort: max
+  disabled_toolsets:
+    - web
 browser:
-  inactivity_timeout: 120
-  command_timeout: 30
-  record_sessions: false
-  allow_private_urls: false
-  auto_local_for_private_urls: true
-  cdp_url: ''
-  dialog_policy: must_respond
-  dialog_timeout_s: 300
-  camofox:
-    managed_persistence: false
-checkpoints:
-  enabled: true
-  max_snapshots: 50
-  auto_prune: false
-  retention_days: 7
-  delete_orphans: true
-  min_interval_hours: 24
-file_read_max_chars: 100000
-tool_output:
-  max_bytes: 50000
-  max_lines: 2000
-  max_line_length: 2000
+  cloud_provider: local
+  use_gateway: false
 tool_loop_guardrails:
-  warnings_enabled: true
-  hard_stop_enabled: false
-  warn_after:
-    exact_failure: 2
-    same_tool_failure: 3
-    idempotent_no_progress: 2
-  hard_stop_after:
-    exact_failure: 5
-    same_tool_failure: 8
-    idempotent_no_progress: 5
+  hard_stop_enabled: true
 compression:
   enabled: true
-  threshold: 0.5
-  target_ratio: 0.2
-  protect_last_n: 20
-  hygiene_hard_message_limit: 400
-prompt_caching:
-  cache_ttl: 5m
-bedrock:
-  region: ''
-  discovery:
-    enabled: true
-    provider_filter: []
-    refresh_interval: 3600
-  guardrail:
-    guardrail_identifier: ''
-    guardrail_version: ''
-    stream_processing_mode: async
-    trace: disabled
-auxiliary:
-  vision:
-    provider: neuralwatt
-    model: Qwen/Qwen3.6-35B-A3B
-    base_url: ''
-    api_key: ''
-    timeout: 120
-    extra_body: {}
-    download_timeout: 30
-  web_extract:
-    provider: nvidia
-    model: minimaxai/minimax-m2.7
-    base_url: ''
-    api_key: ''
-    timeout: 360
-    extra_body: {}
-  compression:
-    provider: nvidia
-    model: minimaxai/minimax-m2.7
-    base_url: ''
-    api_key: ''
-    timeout: 120
-    extra_body: {}
-  session_search:
-    provider: neuralwatt
-    model: qwen3.6-35b-fast
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
-    max_concurrency: 3
-  skills_hub:
-    provider: neuralwatt
-    model: Qwen/Qwen3.6-35B-A3B
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
-  approval:
-    provider: nvidia
-    model: minimaxai/minimax-m2.7
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
-  mcp:
-    provider: neuralwatt
-    model: qwen3.6-35b-fast
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
-  title_generation:
-    provider: neuralwatt
-    model: qwen3.6-35b-fast
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
-  curator:
-    provider: auto
-    model: ''
-    base_url: ''
-    api_key: ''
-    timeout: 600
-    extra_body: {}
-  flush_memories:
-    provider: nvidia
-    model: minimaxai/minimax-m2.7
-    base_url: ''
-    api_key: ''
-    timeout: 30
-    extra_body: {}
 display:
-  compact: false
-  personality: technical
-  resume_display: full
-  busy_input_mode: interrupt
-  tui_auto_resume_recent: false
-  bell_on_complete: false
-  show_reasoning: true
+  busy_input_mode: steer
   streaming: true
-  final_response_markdown: strip
-  inline_diffs: true
-  show_cost: false
-  skin: default
-  tui_status_indicator: kaomoji
-  user_message_preview:
-    first_lines: 2
-    last_lines: 2
-  interim_assistant_messages: true
-  tool_progress_command: false
-  tool_progress_overrides: {}
-  tool_preview_length: 0
-  ephemeral_system_ttl: 0
-  platforms: {}
-  runtime_footer:
-    enabled: false
-    fields:
-    - model
-    - context_pct
-    - cwd
 dashboard:
   theme: mono
+  kanban:
+    lane_by_profile: false
+  trusted_proxies:
+    - "10.89.0.0/16"
+    - "192.168.1.54"
+  oauth:
+    self_hosted:
+      issuer: "https://auth.maples.dev/application/o/hermes-web-ui/"
+      client_id: "U0bxHckMKucAAHKzggyP9xERDpmbsWeCDjurHY4y"
+      scopes: "openid profile email offline_access"
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 8787
+  public_url: "https://agent.maples.dev"
 privacy:
-  redact_pii: false
-tts:
-  provider: edge
-  edge:
-    voice: en-US-AriaNeural
-  elevenlabs:
-    voice_id: pNInz6obpgDQGcFmaJgB
-    model_id: eleven_multilingual_v2
-  openai:
-    model: gpt-4o-mini-tts
-    voice: alloy
-  xai:
-    voice_id: eve
-    language: en
-    sample_rate: 24000
-    bit_rate: 128000
-  mistral:
-    model: voxtral-mini-tts-2603
-    voice_id: c69964a6-ab8b-4f8a-9465-ec0925096ec8
-  neutts:
-    ref_audio: ''
-    ref_text: ''
-    model: neuphonic/neutts-air-q4-gguf
-    device: cpu
-  piper:
-    voice: en_US-lessac-medium
-stt:
-  enabled: true
-  provider: local
-  local:
-    model: base
-    language: ''
-  openai:
-    model: whisper-1
-  mistral:
-    model: voxtral-mini-latest
-voice:
-  record_key: ctrl+b
-  max_recording_seconds: 120
-  auto_tts: false
-  beep_enabled: true
-  silence_threshold: 200
-  silence_duration: 3
-human_delay:
-  mode: 'off'
-  min_ms: 800
-  max_ms: 2500
+  redact_pii: true
+wake_word:
+  enabled: false
 context:
-  engine: lcm
+  engine: lcm-x
 memory:
-  memory_enabled: true
-  user_profile_enabled: true
-  memory_char_limit: 2200
-  user_char_limit: 1375
-  provider: mnemosyne
-delegation:
-  model: ''
-  provider: ''
-  base_url: ''
-  api_key: ''
-  inherit_mcp_toolsets: true
-  max_iterations: 50
-  child_timeout_seconds: 600
-  reasoning_effort: ''
-  max_concurrent_children: 3
-  max_spawn_depth: 1
-  orchestrator_enabled: true
-  subagent_auto_approve: false
-prefill_messages_file: ''
-goals:
-  max_turns: 20
+  memory_enabled: false
+  user_profile_enabled: false
+  provider: hindsight
 skills:
-  external_dirs: []
-  template_vars: true
-  inline_shell: false
-  inline_shell_timeout: 10
-  guard_agent_created: false
   disabled:
-  - axolotl
-  - baoyu-comic
-  - baoyu-infographic
-  - claude-code
-  - codex
-  - evaluating-llms-harness
-  - fine-tuning-with-trl
-  - heartmula
-  - hermes-agent
-  - jupyter-live-kernel
-  - linear
-  - llm-wiki
-  - manim-video
-  - minecraft-modpack-server
-  - modal-serverless-gpu
-  - openhue
-  - peft-fine-tuning
-  - pokemon-player
-  - serving-llms-vllm
-  - songsee
-  - songwriting-and-ai-music
-  - unsloth
-  - weights-and-biases
-  - whisper
-curator:
-  enabled: true
-  interval_hours: 168
-  min_idle_hours: 2
-  stale_after_days: 30
-  archive_after_days: 90
-  backup:
-    enabled: true
-    keep: 5
-  auxiliary:
-    provider: null
-    model: null
-honcho: {}
-timezone: ''
-discord:
-  require_mention: true
-  free_response_channels: ''
-  allowed_channels: ''
-  auto_thread: true
-  reactions: true
-  channel_prompts: {}
-  server_actions: ''
-whatsapp: {}
-telegram:
-  reactions: false
-  channel_prompts: {}
-slack:
-  channel_prompts: {}
-mattermost:
-  channel_prompts: {}
-approvals:
-  mode: manual
-  timeout: 60
-  cron_mode: deny
-  mcp_reload_confirm: true
-command_allowlist: []
-quick_commands: {}
-hooks: {}
-hooks_auto_accept: false
-personalities: {}
-security:
-  allow_private_urls: false
-  redact_secrets: true
-  tirith_enabled: true
-  tirith_path: tirith
-  tirith_timeout: 5
-  tirith_fail_open: true
-  website_blocklist:
-    enabled: false
-    domains: []
-    shared_files: []
-cron:
-  wrap_response: true
-  max_parallel_jobs: null
-kanban:
-  dispatch_in_gateway: true
-  dispatch_interval_seconds: 60
-code_execution:
-  mode: project
-logging:
-  level: INFO
-  max_size_mb: 5
-  backup_count: 3
-model_catalog:
-  enabled: true
-  url: https://hermes-agent.nousresearch.com/docs/api/model-catalog.json
-  ttl_hours: 24
-  providers: {}
-network:
-  force_ipv4: false
-sessions:
-  auto_prune: false
-  retention_days: 90
-  vacuum_after_prune: true
-  min_interval_hours: 24
-onboarding:
-  seen:
-    busy_input_prompt: true
-updates:
-  pre_update_backup: false
-  backup_keep: 5
-_config_version: 23
-disabled_toolsets:
-- web
-mcp_servers:
-  general-web:
-    url: ${MCP_SEARXNG_URL}
-    headers:
-      Authorization: Bearer ${MCP_SEARXNG_API_KEY}
-    tools:
-      prompts: false
-      resources: false
-      exclude:
-      - web_url_read
-  code-web:
-    url: ${MCP_SEARXNG_CODE_URL}
-    headers:
-      Authorization: Bearer ${MCP_SEARXNG_API_KEY}
-    tools:
-      prompts: false
-      resources: false
-      exclude:
-      - web_url_read
-  intercept:
-    command: bunx
-    args:
-    - -y
-    - intercept-mcp@latest
-    tools:
-      prompts: false
-      resources: false
-      exclude:
-      - search
+    - baoyu-creative
+    - computer-use
+    - content-creation
+    - creative-coding
+    - game-servers
+    - godmode
+    - llm-fine-tuning
+    - llm-inference
+    - media-models
+    - media-services
+    - ml-evaluation
+    - mlops-core
+    - visual-tools
+    - x-twitter
+  external_dirs:
+    - /var/home/joe/.local/share/opencode-console/hermes/db1d874ad5ff5073/skills
+    - /var/home/joe/.hermes/cache/scratch/oc-test/xdg/opencode-console/hermes/db1d874ad5ff5073/skills
 plugins:
   enabled:
-  - disk-cleanup
-  - hermes-lcm
-  - hermes-rtk-optimizer
-  - mnemosyne
+    - claude-subscription-directsdk-experimental
+    - dashboard_auth/self_hosted
+    - disk-cleanup
+    - google
+    - herdr-agent-state
+    - hermes-genui
+    - hermes-lcm-x
+    - hermes-mnemosyne
+    - hermes-mobile-app-connector
+    - hindsight
+    - kanban-workflow
+    - mnemosyne
+    - opencode-console
+    - qqbot
+    - security-guidance
+    - weixin
+    - donsetch
   disabled:
-  - google_meet
-  - spotify
+    - browser/browser_use
+    - browser/browserbase
+    - browser/firecrawl
+    - cron_providers/chronos
+    - dashboard_auth/basic
+    - dashboard_auth/drain
+    - dashboard_auth/nous
+    - google_meet
+    - image_gen/deepinfra
+    - image_gen/fal
+    - image_gen/krea
+    - image_gen/openai
+    - image_gen/openai-codex
+    - image_gen/openrouter
+    - image_gen/xai
+    - model-providers/alibaba
+    - model-providers/alibaba-coding-plan
+    - model-providers/anthropic
+    - model-providers/arcee
+    - model-providers/azure-foundry
+    - model-providers/bedrock
+    - model-providers/commandcode
+    - model-providers/copilot
+    - model-providers/copilot-acp
+    - model-providers/custom
+    - model-providers/deepinfra
+    - model-providers/deepseek
+    - model-providers/fireworks
+    - model-providers/gemini
+    - model-providers/gmi
+    - model-providers/huggingface
+    - model-providers/kilocode
+    - model-providers/kimi-coding
+    - model-providers/minimax
+    - model-providers/nous
+    - model-providers/novita
+    - model-providers/nvidia
+    - model-providers/ollama-cloud
+    - model-providers/openai-codex
+    - model-providers/opencode-zen
+    - model-providers/openrouter
+    - model-providers/qwen-oauth
+    - model-providers/stepfun
+    - model-providers/upstage
+    - model-providers/vertex
+    - model-providers/xai
+    - model-providers/xiaomi
+    - model-providers/zai
+    - observability/langfuse
+    - observability/nemo_relay
+    - platforms/buzz
+    - platforms/dingtalk
+    - platforms/discord
+    - platforms/email
+    - platforms/feishu
+    - platforms/google_chat
+    - platforms/homeassistant
+    - platforms/irc
+    - platforms/line
+    - platforms/matrix
+    - platforms/mattermost
+    - platforms/ntfy
+    - platforms/photon
+    - platforms/raft
+    - platforms/signal
+    - platforms/simplex
+    - platforms/slack
+    - platforms/sms
+    - platforms/teams
+    - platforms/telegram
+    - platforms/wecom
+    - platforms/whatsapp
+    - spotify
+    - teams_pipeline
+    - video_gen/deepinfra
+    - video_gen/fal
+    - video_gen/xai
+    - web/brave_free
+    - web/ddgs
+    - web/exa
+    - web/firecrawl
+    - web/parallel
+    - web/searxng
+    - web/tavily
+    - web/xai
+  entries:
+    herdr-agent-state:
+      allow_tool_override: false
+    hermes-mnemosyne:
+      allow_tool_override: false
+  auto_apply: true
+kanban:
+  orchestrator_profile: pm
+streaming:
+  enabled: true
+onboarding:
+  seen:
+    tool_progress_prompt: true
+    busy_input_prompt: true
+    setup_intro: true
+_config_version: 58
 platform_toolsets:
   cli:
-  - browser
-  - clarify
-  - code_execution
-  - cronjob
-  - delegation
-  - file
-  - image_gen
-  - memory
-  - messaging
-  - session_search
-  - skills
-  - terminal
-  - todo
-  - vision
-
-# ── Fallback Model ────────────────────────────────────────────────────
-# Automatic provider failover when primary is unavailable.
-# Uncomment and configure to enable. Triggers on rate limits (429),
-# overload (529), service errors (503), or connection failures.
-#
-# Supported providers:
-#   openrouter   (OPENROUTER_API_KEY)  — routes to any model
-#   openai-codex (OAuth — hermes auth) — OpenAI Codex
-#   nous         (OAuth — hermes auth) — Nous Portal
-#   zai          (ZAI_API_KEY)         — Z.AI / GLM
-#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot
-#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)
-#   minimax      (MINIMAX_API_KEY)     — MiniMax
-#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)
-#
-# For custom OpenAI-compatible endpoints, add base_url and key_env.
-#
-# fallback_model:
-#   provider: openrouter
-#   model: anthropic/claude-sonnet-4
+    - clarify
+    - code_execution
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - file
+    - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - vision
+known_plugin_toolsets:
+  cli:
+    - spotify
+webui:
+  dashboard:
+    enabled: auto
+mcp_servers:
+  web:
+    command: donsetch
+    args:
+      - mcp
+    enabled: true
+gateway:
+  multiplex_profiles: true
+experimental:
+  unified_session_db: false
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+providers:
+  opencode-console:
+    name: OpenCode Console
+    api: https://opencode.ai/inference/openai/v1
+    transport: codex_responses
+    key_cmd: /var/home/joe/.local/share/opencode-console/cli/opencode-console token --json --harness HermesAgent/1.0.3
+    discover_models: false
+    session_affinity_header: x-opencode-session
+    extra_headers:
+      x-opencode-plugin: opencode-console/0.1.18
+      User-Agent: HermesAgent/1.0.3
+    default_model: opencode-go/deepseek-v4.1-flash
+    models:
+      big-pickle:
+        context_length: 200000
+      flint-v1.1-free:
+        context_length: 262144
+      hy4-flash-free:
+        context_length: 1048576
+      iceman-free:
+        context_length: 262144
+      muse-ember-1.1-free:
+        context_length: 1048576
+      subq-savant-1.4-free:
+        context_length: 4194304
+      tidepool-alpha-free:
+        context_length: 1048576
+      opencode-go/beam-contributor:
+        context_length: 1048576
+      opencode-go/claude-haiku-5-5:
+        context_length: 1000000
+      opencode-go/deepseek-v4-pro:
+        context_length: 1000000
+      opencode-go/deepseek-v4.1-flash:
+        context_length: 1000000
+      opencode-go/gemini-4-argon:
+        context_length: 1048576
+      opencode-go/glm-5.3:
+        context_length: 1000000
+      opencode-go/glm-5.3-flash:
+        context_length: 1000000
+      opencode-go/glm-5.4:
+        context_length: 1000000
+      opencode-go/gpt-5.6-luna:
+        context_length: 1050000
+      opencode-go/gpt-6-luna:
+        context_length: 1050000
+      opencode-go/grok-4.7:
+        context_length: 500000
+      opencode-go/hy4:
+        context_length: 1048576
+      opencode-go/hy4-flash:
+        context_length: 1048576
+      opencode-go/iceman-contributor-free:
+        context_length: 262144
+      opencode-go/kimi-k3:
+        context_length: 1048576
+      opencode-go/kimi-k3.1-pro:
+        context_length: 1048576
+      opencode-go/longcat-2.5:
+        context_length: 1000000
+      opencode-go/mimo-v2.6-flash:
+        context_length: 1048576
+      opencode-go/mimo-v2.6-pro:
+        context_length: 1048576
+      opencode-go/minimax-m3:
+        context_length: 1000000
+      opencode-go/minimax-m3.1-flash:
+        context_length: 1000000
+      opencode-go/minimax-m4:
+        context_length: 1000000
+      opencode-go/muse-ember-1.1-free:
+        context_length: 1048576
+      opencode-go/muse-spark-1.2-contributor:
+        context_length: 1048576
+      opencode-go/muse-spark-1.3-contributor:
+        context_length: 1048576
+      opencode-go/qwen3.7-plus:
+        context_length: 1000000
+      opencode-go/qwen3.8-flash:
+        context_length: 1000000
+      opencode-go/qwen3.8-max:
+        context_length: 1000000
+      opencode-go/qwen4-max:
+        context_length: 1000000
+      opencode-go/step-5:
+        context_length: 1000000
+      opencode-go/subq-savant-1.4-free:
+        context_length: 4194304
+secrets:
+  opencode_console:
+    enabled: true
+voice:
+  voice_chat_mode: chained
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
