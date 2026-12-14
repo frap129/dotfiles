@@ -1,0 +1,21 @@
+[Unit]
+Description=Hermes Dashboard TCP forwarder (0.0.0.0:9120 -> 127.0.0.1:9119)
+# Bridges the loopbound-bound dashboard out to an address Caddy (rootless
+# podman bridge net) can reach via host.containers.internal. Hermes' auth
+# gate forces a provider on any non-loopback bind, so we keep Hermes on
+# 127.0.0.1 and let this dumb TCP forwarder take the 0.0.0.0 exposure.
+# Authentik (forward_auth in Caddy) is the real auth layer.
+After=hermes-dashboard.service
+Wants=hermes-dashboard.service
+
+[Service]
+Type=simple
+ExecStart=%h/.nix-profile/bin/socat TCP-LISTEN:9120,fork,reuseaddr TCP:127.0.0.1:9119
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hermes-dash-fwd
+
+[Install]
+WantedBy=default.target
