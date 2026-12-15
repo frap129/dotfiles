@@ -30,5 +30,6 @@
     "indicators": "status",
     "layout": "horizontal",
     "mode": "on"
-  }
+  },
+  "highlights": true
 }

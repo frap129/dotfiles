@@ -7,17 +7,9 @@
   ],
   "mcp": {
     "servers": {
-      "docs": {
-        "type": "remote",
-        "url": "{env:MCP_GROUNDED_URL}",
-        "headers": {
-          "Authorization": "Bearer {env:MCP_GROUNDED_API_KEY}",
-        },
-        "disabled": false,
-      },
       "web": {
         "type": "local",
-        "command": ["donsetch", "mcp"],
+        "command": ["no-jemalloc.sh", "donsetch", "mcp", "--supervised"],
         "disabled": false,
       },
       "chrome-devtools": {

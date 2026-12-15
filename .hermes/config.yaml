@@ -62,13 +62,14 @@ skills:
     - x-twitter
   external_dirs:
     - /var/home/joe/.local/share/opencode-console/hermes/db1d874ad5ff5073/skills
-    - /var/home/joe/.hermes/cache/scratch/oc-test/xdg/opencode-console/hermes/db1d874ad5ff5073/skills
 plugins:
   enabled:
     - claude-subscription-directsdk-experimental
     - dashboard_auth/self_hosted
     - disk-cleanup
+    - donsetch
     - google
+    - header-freshness
     - herdr-agent-state
     - hermes-genui
     - hermes-lcm-x
@@ -81,7 +82,6 @@ plugins:
     - qqbot
     - security-guidance
     - weixin
-    - donsetch
   disabled:
     - browser/browser_use
     - browser/browserbase
@@ -173,6 +173,9 @@ plugins:
       allow_tool_override: false
     hermes-mnemosyne:
       allow_tool_override: false
+    donsetch:
+      settings:
+        binary_path: /var/home/joe/.local/bin/donsetch-hermes
   auto_apply: true
 kanban:
   orchestrator_profile: pm
@@ -183,7 +186,7 @@ onboarding:
     tool_progress_prompt: true
     busy_input_prompt: true
     setup_intro: true
-_config_version: 58
+_config_version: 59
 platform_toolsets:
   cli:
     - clarify
@@ -207,7 +210,7 @@ webui:
     enabled: auto
 mcp_servers:
   web:
-    command: donsetch
+    command: /var/home/joe/.local/bin/donsetch-hermes
     args:
       - mcp
     enabled: true
@@ -225,13 +228,14 @@ providers:
     name: OpenCode Console
     api: https://opencode.ai/inference/openai/v1
     transport: codex_responses
-    key_cmd: /var/home/joe/.local/share/opencode-console/cli/opencode-console token --json --harness HermesAgent/1.0.3
+    key_cmd: /var/home/joe/.local/share/opencode-console/cli/opencode-console token
+      --json --harness HermesAgent/1.0.4
     discover_models: false
     session_affinity_header: x-opencode-session
     extra_headers:
       x-opencode-plugin: opencode-console/0.1.18
-      User-Agent: HermesAgent/1.0.3
-    default_model: opencode-go/deepseek-v4.1-flash
+      User-Agent: HermesAgent/1.0.4
+    default_model: opencode-go/claude-haiku-5-5
     models:
       big-pickle:
         context_length: 200000

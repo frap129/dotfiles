@@ -1,0 +1,8 @@
+#!/bin/sh
+# Hermes shim for donsetch: drop the system-wide jemalloc preload (Chromium
+# SIGSEGVs under libjemalloc) and make Chromium reachable plus crashpad-free
+# under a minimal service PATH (yama ptrace_scope=3 kills the crashpad handler).
+unset LD_PRELOAD
+PATH="$HOME/.nix-profile/bin:$HOME/.local/bin:$PATH"; export PATH
+DONGHOST_CHROME="${DONGHOST_CHROME:-$HOME/.local/bin/chromium-nocrashpad}"; export DONGHOST_CHROME
+exec "$HOME/.local/bin/donsetch" "$@"
