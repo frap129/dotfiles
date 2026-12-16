@@ -88,13 +88,13 @@ cargo = { packages = [
   "git-delta",
   "just",
   "topgrade",
-
   "zoxide",
 ] }
 
 npm = { packages = [
   "@beads/bd",
   "conventional-changelog",
+  "@kaneo/cli",
   "@microsoft/inshellisense",
   "@opencode/cli",
   "donsetch",
