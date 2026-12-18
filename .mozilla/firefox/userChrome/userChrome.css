@@ -1,4 +1,9 @@
 @import "autohide-sidebar.css";
+
+#tabbrowser-tabbox.letterboxing {
+  --letterboxing-bgcolor: var(--lwt-accent-color) !important;
+}
+
 #TabsToolbar {
   visibility: collapse !important;
 }
@@ -18,6 +23,10 @@
 
 #sidebar {
   border-right: none !important;
+}
+
+#sidebar-box {
+  --sidebar-box-start-end-radius: 0 !important;
 }
 
 #main-window #TabsToolbar {
